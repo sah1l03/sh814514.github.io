@@ -1,238 +1,130 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-CA">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <title>Sahil Chowdary Ganta | Portfolio</title>
-
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sahil Chowdary Ganta | Software Development Portfolio</title>
+  <meta name="description" content="Sahil Chowdary Ganta is a computer science co-op student at Dalhousie University. Try TomorrowOS, explore his software projects, and get in touch about Winter 2027.">
+  <meta name="theme-color" content="#0c1219">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sahil Chowdary Ganta | Software Development Portfolio">
+  <meta property="og:description" content="Try TomorrowOS, a planner I built around classes and shifts. Explore my software projects and classroom technology experience in Halifax.">
+  <meta property="og:url" content="https://sah1l03.github.io/sh814514.github.io/">
+  <link rel="canonical" href="https://sah1l03.github.io/sh814514.github.io/">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preload" href="manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
 </head>
-<body>
-
-  <nav class="navbar">
-    
-    <div class="logo">My portofolio</div>
-
-    <div class="nav-links" id="navLinks">
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-    </div>
-
-    <button class="theme-btn" id="themeBtn" title="Change Theme">🎨</button>
-    <button class="menu-btn" id="menuBtn">☰</button>
-  </nav>
-
-  <section id="home" class="hero">
-    <div class="hero-content">
-      <p class="tagline">Computer Science Student • Web Developer • IT Support</p>
-
-      <h1>
-        Hi, I’m <span>Sahil Chowdary</span>.
-        Welcome to my portofolio.
-      </h1>
-
-      <p class="hero-text">
-        I am a Bachelor of Computer Science student at Dalhousie University with experience
-        in classroom technology support, junior web development, databases, and problem-solving.
-      </p>
-
-      <div class="hero-buttons">
-        <a href="#projects" class="btn primary-btn">View Projects</a>
-        <a href="#contact" class="btn secondary-btn">Contact Me</a>
+<body id="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="#home" aria-label="Sahil Ganta, home"><span class="monogram" aria-hidden="true">sg<span>.</span></span><span>Sahil Ganta</span></a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a class="resume-link" href="Sahil-Ganta-Resume.pdf">Résumé <span class="file-type">PDF</span></a>
+        <button id="themeBtn" type="button" class="icon-btn" aria-label="Change colour theme" title="Change colour theme" hidden>
+          <span class="theme-glyph" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </button>
+        <button id="menuBtn" type="button" class="menu-btn" aria-expanded="false" aria-controls="navLinks" hidden>Menu</button>
       </div>
     </div>
-
-    
-  </section>
-
-  <section id="about" class="section reveal">
-    <p class="section-label">About</p>
-    <h2>About Me</h2>
-
-    <p>
-      I am a Computer Science student at Dalhousie University, based in Halifax, NS.
-      I am interested in software development, web development, databases, IT support,
-      and building practical tools that solve real problems.
-    </p>
-
-    <p>
-      Through my classroom technology support role, I have developed strong troubleshooting,
-      communication, teamwork, and customer service skills. I also have junior web development
-      experience from working on a news and article-style website.
-    </p>
-  </section>
-
-  <section id="skills" class="section reveal">
-    <p class="section-label">Skills</p>
-    <h2>Technical Skills</h2>
-
-    <div class="skills-grid">
-      <div class="skill-box">
-        <h3>Programming</h3>
-        <p>Java, Python, JavaScript, SQL</p>
-      </div>
-
-      <div class="skill-box">
-        <h3>Web Development</h3>
-        <p>HTML, CSS, React, Node.js, PHP</p>
-      </div>
-
-      <div class="skill-box">
-        <h3>Databases</h3>
-        <p>MySQL, SQL queries, relational database basics</p>
-      </div>
-
-      <div class="skill-box">
-        <h3>Tools</h3>
-        <p>Git, GitHub, VS Code, IntelliJ, Excel</p>
-      </div>
-
-      <div class="skill-box">
-        <h3>Support Skills</h3>
-        <p>Troubleshooting, classroom technology, event support</p>
-      </div>
-
-      <div class="skill-box">
-        <h3>Soft Skills</h3>
-        <p>Teamwork, communication, customer service, reliability</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="experience" class="section reveal">
-    <p class="section-label">Experience</p>
-    <h2>Work Experience</h2>
-
-    <div class="timeline">
-      <div class="timeline-item">
-        <h3>Classroom Technology Support</h3>
-        <p class="muted">Dalhousie University • August 2023 – Present</p>
-
-        <ul>
-          <li>Assisted professors, students, and staff with classroom technology issues.</li>
-          <li>Troubleshot projectors, computers, audio systems, and software problems.</li>
-          <li>Supported events and helped maintain smooth classroom operations.</li>
-          <li>Built strong communication, problem-solving, and customer service skills.</li>
-        </ul>
-      </div>
-
-      <div class="timeline-item">
-        <h3>Junior Web Developer</h3>
-        <p class="muted">TicTecToe Project</p>
-
-        <ul>
-          <li>Worked on a news and article-style website.</li>
-          <li>Helped with front-end and back-end development tasks.</li>
-          <li>Used HTML, CSS, JavaScript, PHP, and MySQL.</li>
-          <li>Improved understanding of real-world website structure and development workflow.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="projects" class="section reveal">
-    <p class="section-label">Projects</p>
-    <h2>Selected Projects</h2>
-
-    <div class="projects-grid">
-      <div class="project-card">
-        <div class="project-top">
-          <p class="project-number">01</p>
-          <p class="project-type">Web Development</p>
+    <span id="themeStatus" class="sr-only" aria-live="polite"></span>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="name">
+      <div class="intro" id="about">
+        <p class="eyebrow location">Software development <span aria-hidden="true">/</span> Halifax, NS</p>
+        <h1 id="name">Sahil Chowdary<br>Ganta<span class="accent">.</span></h1>
+        <p class="lead">I study computer science at Dalhousie University, build full-stack web apps, and help instructors get classroom technology working before a lecture starts.</p>
+        <div class="intro-actions">
+          <a class="button primary" href="#projects">Explore my work</a>
+          <a class="text-link" href="mailto:sahilchowdaryganta@gmail.com">Email me</a>
         </div>
+        <p class="availability"><span aria-hidden="true"></span>Available for co-op <b>January–April 2027</b></p>
+      </div>
+      <article class="feature" aria-labelledby="featured-title">
+        <div class="feature-art" aria-hidden="true"><div class="saturn"></div></div>
+        <p class="eyebrow feature-label">Featured project</p>
+        <div class="feature-copy">
+          <h2 id="featured-title">Tomorrow<span>OS</span></h2>
+          <p>A full-stack planner for recurring classes, overnight shifts and deadlines.</p>
+          <div class="feature-actions">
+            <a class="button demo-button" href="https://tomorrow-os-final.vercel.app/example">Try the live demo</a>
+            <a class="feature-source" href="https://github.com/sah1l03/tomorrow-os-final">Source code</a>
+          </div>
+        </div>
+      </article>
+    </section>
 
-        <h3>TicTecToe Website</h3>
-
-        <p>
-          A news and article-style website built using front-end and back-end web technologies.
-          This project helped me understand content layout, website structure, and database usage.
-        </p>
-
-        <div class="tech-list">
-          <span>HTML</span>
-          <span>CSS</span>
-          <span>JavaScript</span>
-          <span>PHP</span>
-          <span>MySQL</span>
+    <section class="project-section section-rule" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <header class="section-heading"><p class="eyebrow">Selected work</p><h2 id="projects-title">Team projects<span class="accent">.</span></h2></header>
+        <div class="other-projects">
+          <article class="case-card">
+            <p class="eyebrow">Web development</p>
+            <h3>TicTecToe</h3>
+            <p>I worked on the reading experience for a news and article platform. Two of my changes addressed what happened when readers tapped more than once or opened a long transcript on a phone.</p>
+            <ul class="stack" aria-label="TicTecToe technology"><li>React</li><li>JavaScript</li><li>Supabase</li><li>Jest</li></ul>
+            <details class="case-notes"><summary>Read development notes</summary>
+              <ul><li>Traced rapid taps from the React interface to Supabase to fix duplicate likes and bookmarks.</li><li>Made text-to-speech transcripts collapsible and displayed the stored section titles on mobile.</li><li>Wrote Jest tests and submitted fixes on GitLab feature branches for review.</li></ul>
+            </details>
+          </article>
+          <article class="case-card">
+            <p class="eyebrow">Database design</p>
+            <h3>Halifax municipal services</h3>
+            <p>Our team designed a relational model for city services. I translated entity relationships into tables for residents, properties and 311 requests, then checked the design through third normal form.</p>
+            <ul class="stack" aria-label="Database project skills"><li>SQL</li><li>Data modelling</li><li>Normalization</li></ul>
+            <details class="case-notes"><summary>Read design notes</summary>
+              <ul><li>Represented each resident’s phone numbers in a separate relation so one resident can have multiple numbers.</li><li>Linked 311 requests to residents, civic addresses and municipal departments using foreign keys.</li><li>Kept calculated fields, including age and account balance, out of the normalized tables.</li></ul>
+            </details>
+          </article>
         </div>
       </div>
+    </section>
 
-      <div class="project-card">
-        <div class="project-top">
-          <p class="project-number">02</p>
-          <p class="project-type">Java</p>
+    <section class="section-rule experience" id="experience" aria-labelledby="experience-title">
+      <div class="wrap credentials">
+        <div>
+          <header class="section-heading"><p class="eyebrow">Background</p><h2 id="experience-title">Experience<span class="accent">.</span></h2></header>
+          <article class="role">
+            <p class="role-meta">Dalhousie University <span>·</span> Aug 2023–present</p>
+            <h3>Classroom Technology Support</h3>
+            <p>I troubleshoot projectors, audio, computers and software during classes and events. When a lecture is about to start, I help the instructor get back to teaching and document recurring issues for the team.</p>
+          </article>
+          <article class="role">
+            <p class="role-meta">TicTecToe <span>·</span> CSCI 2691 team project, 2026</p>
+            <h3>Junior Web Developer</h3>
+            <p>I traced issues from the React interface to Supabase, tested changes with Jest, and submitted feature branches in GitLab for senior developer review.</p>
+          </article>
         </div>
+        <aside class="qualifications" aria-label="Education and technical skills">
+          <div><h3>Education</h3><p class="degree">Bachelor of Computer Science</p><p>Dalhousie University · Expected April 2028</p></div>
+          <div id="skills"><h3>Technical skills</h3>
+            <dl class="skill-list">
+              <div><dt>Languages</dt><dd>TypeScript, JavaScript, Java, Python, C, SQL</dd></div>
+              <div><dt>Web &amp; data</dt><dd>React, Next.js, HTML, CSS, PHP, MySQL, Supabase</dd></div>
+              <div><dt>Testing &amp; tools</dt><dd>Jest, JUnit, Git, GitHub, GitLab</dd></div>
+            </dl>
+          </div>
+        </aside>
+      </div>
+    </section>
 
-        <h3>Random String Generator</h3>
-
-        <p>
-          A Java program that generates random six-character strings using uppercase and lowercase
-          letters. It helped me practice loops, strings, random numbers, and character handling.
-        </p>
-
-        <div class="tech-list">
-          <span>Java</span>
-          <span>Loops</span>
-          <span>Strings</span>
+    <section id="contact" class="contact section-rule" aria-labelledby="contact-title">
+      <div class="wrap contact-inner">
+        <div><p class="eyebrow">Contact</p><h2 id="contact-title">Get in touch<span class="accent">.</span></h2>
+          <p>I’m open to software development, QA and technical support co-ops across Canada for January–April 2027.</p></div>
+        <div class="contact-links">
+          <a class="email" href="mailto:sahilchowdaryganta@gmail.com">sahilchowdaryganta@gmail.com</a>
+          <div><a href="https://github.com/sah1l03">GitHub</a><a href="https://www.linkedin.com/in/sahil-chowdary-173b0b262/">LinkedIn</a><a href="Sahil-Ganta-Resume.pdf" download>Download résumé</a></div>
         </div>
       </div>
-
-      <div class="project-card">
-        <div class="project-top">
-          <p class="project-number">03</p>
-          <p class="project-type">Database</p>
-        </div>
-
-        <h3>SQL Practice Project</h3>
-
-        <p>
-          A database practice project using SQL queries to filter, group, sort, and analyze data
-          from relational tables.
-        </p>
-
-        <div class="tech-list">
-          <span>SQL</span>
-          <span>MySQL</span>
-          <span>Queries</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" class="section contact-section reveal">
-    <p class="section-label">Contact</p>
-    <h2>Let’s Connect</h2>
-
-    <p>
-      I am currently looking for co-op opportunities in software development, web development,
-      IT support, databases, QA, or related technical roles.
-    </p>
-
-    <div class="contact-box">
-      <p><strong>Email:</strong> sahilchowdaryganta@gmail.com</p>
-      <p><strong>Student Email:</strong> sh814514@dal.ca</p>
-      <p><strong>Location:</strong> Halifax, NS</p>
-     <p>
-  <strong>LinkedIn:</strong>
-  <a href="https://www.linkedin.com/in/sahil-chowdary-173b0b262/" target="_blank"> 
-    View LinkedIn
-  </a>
-</p>
-      <p><strong>GitHub:</strong> To be added</p>
-    </div>
-  </section>
-
-  <footer>
-    <p>© 2026 Sahil Chowdary Ganta. Built with HTML, CSS, and JavaScript.</p>
-  </footer>
-
-  <button class="top-btn" id="topBtn">↑</button>
-
-  <script src="script.js"></script>
+    </section>
+  </main>
+  <footer class="wrap footer"><span>© 2026 Sahil Chowdary Ganta</span><a href="#home">Back to top</a></footer>
 </body>
 </html>

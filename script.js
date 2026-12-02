@@ -1,70 +1,65 @@
-const menuBtn = document.getElementById("menuBtn");
-const navLinks = document.getElementById("navLinks");
-const topBtn = document.getElementById("topBtn");
-const revealElements = document.querySelectorAll(".reveal");
+const root = document.documentElement;
+const themeButton = document.getElementById("themeBtn");
+const themeStatus = document.getElementById("themeStatus");
+const menuButton = document.getElementById("menuBtn");
+const nav = document.getElementById("navLinks");
+const mobile = window.matchMedia("(max-width: 43rem)");
+const themes = [
+  { id: "midnight", name: "Midnight" },
+  { id: "pacific", name: "Pacific" },
+  { id: "forest", name: "Forest" },
+  { id: "steel", name: "Steel" }
+];
 
-menuBtn.addEventListener("click", function () {
-  navLinks.classList.toggle("show");
-});
+let themeIndex = 0;
+try {
+  const saved = localStorage.getItem("sahil-portfolio-theme");
+  const savedIndex = themes.findIndex(theme => theme.id === saved);
+  if (savedIndex >= 0) themeIndex = savedIndex;
+} catch {
+  // The theme control also works when the browser disables local storage.
+}
 
-const links = document.querySelectorAll(".nav-links a");
+function applyTheme() {
+  const current = themes[themeIndex];
+  const next = themes[(themeIndex + 1) % themes.length];
+  root.dataset.theme = current.id;
+  themeButton.title = current.name + " theme. Switch to " + next.name;
+  themeButton.setAttribute("aria-label", themeButton.title);
+}
 
-links.forEach(function (link) {
-  link.addEventListener("click", function () {
-    navLinks.classList.remove("show");
-  });
-});
+function setMenu(open) {
+  nav.classList.toggle("is-open", open);
+  menuButton.setAttribute("aria-expanded", String(open));
+  menuButton.textContent = open ? "Close" : "Menu";
+}
 
-window.addEventListener("scroll", function () {
-  if (window.scrollY > 400) {
-    topBtn.style.display = "block";
-  } else {
-    topBtn.style.display = "none";
-  }
+applyTheme();
+root.classList.add("enhanced");
+themeButton.hidden = false;
+menuButton.hidden = false;
 
-  revealElements.forEach(function (element) {
-    const elementTop = element.getBoundingClientRect().top;
-    const windowHeight = window.innerHeight;
-
-    if (elementTop < windowHeight - 100) {
-      element.classList.add("active");
-    }
-  });
-});
-
-topBtn.addEventListener("click", function () {
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
-});
-
-window.dispatchEvent(new Event("scroll"));
-const themeBtn = document.getElementById("themeBtn");
-
-const themes = ["default", "pacific-theme", "avatar-theme", "steel-theme"];
-let currentTheme = 0;
-
-themeBtn.addEventListener("click", function () {
-  document.body.classList.remove("pacific-theme", "avatar-theme", "steel-theme");
-
-  currentTheme++;
-
-  if (currentTheme >= themes.length) {
-    currentTheme = 0;
-  }
-
-  if (themes[currentTheme] !== "default") {
-    document.body.classList.add(themes[currentTheme]);
-  }
-
-  if (themes[currentTheme] === "default") {
-    themeBtn.textContent = "🎨";
-  } else if (themes[currentTheme] === "pacific-theme") {
-    themeBtn.textContent = "🤖";
-  } else if (themes[currentTheme] === "avatar-theme") {
-    themeBtn.textContent = "🌿";
-  } else if (themes[currentTheme] === "steel-theme") {
-    themeBtn.textContent = "⚙️";
+themeButton.addEventListener("click", () => {
+  themeIndex = (themeIndex + 1) % themes.length;
+  applyTheme();
+  themeStatus.textContent = themes[themeIndex].name + " theme selected.";
+  try {
+    localStorage.setItem("sahil-portfolio-theme", themes[themeIndex].id);
+  } catch {
+    // Keep the selected theme for this visit.
   }
 });
+
+menuButton.addEventListener("click", () => {
+  setMenu(menuButton.getAttribute("aria-expanded") !== "true");
+});
+nav.addEventListener("click", event => {
+  if (event.target.closest("a")) setMenu(false);
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+    setMenu(false);
+    menuButton.focus();
+  }
+});
+mobile.addEventListener("change", () => setMenu(false));
